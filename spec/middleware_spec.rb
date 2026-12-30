@@ -4,16 +4,25 @@ require "spec_helper"
 require "json"
 
 RSpec.describe Idempo::Middleware do
+  # Rack::Test::Methods provides a simple way to test Rack applications.
   include Rack::Test::Methods
 
+  # Define a simple Rack application that simulates a downstream service.
   let(:store) { Idempo::Store::Memory.new }
+  # A hash to keep track of how many times the downstream application has been called.
   let(:call_count) { { count: 0 } }
+  # The mock_status variable allows us to simulate different HTTP response statuses from the downstream application.
   let(:mock_status) { 201 }
 
+  # Define a downstream application that increments the call count and returns a JSON response with a transaction ID.
   let(:downstream_app) do
+    # A simple Rack application that simulates a downstream service.
     lambda do |env|
+      # Increment the call count each time the downstream application is called.
       call_count[:count] += 1
+      # Generate a JSON response body that includes a transaction ID based on the current call count.
       body = JSON.generate({ tx_id: "tx_#{call_count[:count]}" })
+      # Return a Rack-compatible response array consisting of the status, headers, and body.
       [
         mock_status,
         { "content-type" => "application/json" },
@@ -22,13 +31,14 @@ RSpec.describe Idempo::Middleware do
     end
   end
 
+  # Define the Rack application under test, which is the Idempo middleware wrapping the downstream application.
   let(:app) do
     Idempo.configure { |c| c.store = store }
     described_class.new(downstream_app)
   end
 
-  context "ketika request tanpa Idempotency-Key" do
-    it "tetap mengeksekusi aplikasi setiap kali dipanggil" do
+  context "when a request is made without an Idempotency-Key" do
+    it "continue to execute the application each time it is called" do
       post "/payments", JSON.generate({ amount: 100 }), "CONTENT_TYPE" => "application/json"
       post "/payments", JSON.generate({ amount: 100 }), "CONTENT_TYPE" => "application/json"
 
@@ -36,8 +46,8 @@ RSpec.describe Idempo::Middleware do
     end
   end
 
-  context "ketika request dengan Idempotency-Key yang sama" do
-    it "mengeksekusi aplikasi sekali dan mengembalikan response dari cache" do
+  context "when making a request with the same Idempotency-Key" do
+    it "execute the application once and return the response from the cache" do
       header "Idempotency-Key", "req-abc-123"
       header "Content-Type", "application/json"
 
@@ -55,8 +65,8 @@ RSpec.describe Idempo::Middleware do
     end
   end
 
-  context "ketika Idempotency-Key dipakai ulang dengan payload berbeda" do
-    it "mengembalikan 422 Unprocessable Entity" do
+  context "when an Idempotency-Key is reused with a different payload" do
+    it "returns 422 Unprocessable Entity" do
       header "Idempotency-Key", "req-mismatch-1"
       header "Content-Type", "application/json"
 
@@ -70,9 +80,9 @@ RSpec.describe Idempo::Middleware do
     end
   end
 
-  context "ketika terjadi concurrent request (race condition)" do
-    it "mengembalikan 409 Conflict jika lock sedang dipegang" do
-      # Simulasi lock sedang dipegang node lain
+  context "when a concurrent request occurs (race condition)" do
+    it "returns 409 Conflict if the lock is currently held" do
+      # Simulate acquiring a lock for the key "idempo:req-locked" with a TTL of 30 seconds.
       store.acquire_lock("idempo:req-locked", ttl: 30)
 
       header "Idempotency-Key", "req-locked"
@@ -83,10 +93,10 @@ RSpec.describe Idempo::Middleware do
     end
   end
 
-  context "ketika aplikasi mengembalikan error 5xx" do
+  context "when the application returns a 5xx error" do
     let(:mock_status) { 500 }
 
-    it "tidak menyimpan response ke cache sehingga client bisa retry" do
+    it "does not store the response in the cache, allowing the client to retry" do
       header "Idempotency-Key", "req-error-500"
       post "/payments", JSON.generate({ amount: 100 })
       post "/payments", JSON.generate({ amount: 100 })
