@@ -8,14 +8,14 @@ Gem::Specification.new do |spec|
   spec.authors = ["solehDEV"]
   spec.email = ["solehudinmq@gmail.com"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
-  spec.homepage = "TODO: Put your gem's website or public repo URL here."
-  spec.required_ruby_version = ">= 3.2.0"
-  spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
+  spec.summary = "Idempo is a Ruby library designed to handle idempotency in your backend systems."
+  spec.description = "With Idempo, your Ruby application can now prevent identical requests from being re-processed by your backend system, thereby avoiding the risk of duplicate data being created in your database."
+  spec.homepage = "https://github.com/solehudinmq/idempo"
+  spec.required_ruby_version = ">= 3.0.0"
+  spec.metadata["allowed_push_host"] = "https://rubygems.org"
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "TODO: Put your gem's public repo URL here."
-  spec.metadata["changelog_uri"] = "TODO: Put your gem's CHANGELOG.md URL here."
+  spec.metadata["source_code_uri"] = spec.homepage
+  spec.metadata["changelog_uri"] = "https://github.com/solehudinmq/idempo/blob/main/CHANGELOG.md"
 
   # Uncomment the line below to require MFA for gem pushes.
   # This helps protect your gem from supply chain attacks by ensuring
@@ -41,4 +41,11 @@ Gem::Specification.new do |spec|
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://guides.rubygems.org/make-your-own-gem/
+  
+  # Runtime dependencies minimal (pure Rack agar support Rails & Sinatra)
+  spec.add_dependency "rack", ">= 2.2", "< 4.0"
+
+  # Development dependencies
+  spec.add_development_dependency "rspec", "~> 3.12"
+  spec.add_development_dependency "rack-test", "~> 2.1"
 end
