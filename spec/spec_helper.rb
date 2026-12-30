@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "idempo"
+require "rack/test"
+require "byebug"
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure
@@ -11,5 +13,10 @@ RSpec.configure do |config|
 
   config.expect_with :rspec do |c|
     c.syntax = :expect
+  end
+
+  config.before(:each) do
+    # is the default configuration before each instance is run.
+    Idempo.reset_configuration!
   end
 end

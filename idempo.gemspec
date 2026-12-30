@@ -41,11 +41,13 @@ Gem::Specification.new do |spec|
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://guides.rubygems.org/make-your-own-gem/
-  
+
   # Runtime dependencies minimal (pure Rack agar support Rails & Sinatra)
   spec.add_dependency "rack", ">= 2.2", "< 4.0"
 
   # Development dependencies
-  spec.add_development_dependency "rspec", "~> 3.12"
+  spec.add_development_dependency "byebug"
   spec.add_development_dependency "rack-test", "~> 2.1"
+  spec.add_development_dependency "readline"
+  spec.add_development_dependency "rspec", "~> 3.12"
 end
