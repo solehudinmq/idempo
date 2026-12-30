@@ -2,9 +2,11 @@
     - open terminal
     - cd example/idempo_sinatra_app
     - bundle install
+
+2. Run your Sinatra application :
     - REDIS_URL="redis://localhost:6379/0" bundle exec puma -p 4567 config.ru
 
-2. Test API with curl :
+3. Test API with curl :
     - API App health check : 
     curl -i http://localhost:4567/health
     
@@ -51,7 +53,7 @@
     ============================
     # Example of PUT idempotency
     ============================
-    
+
     - API UPDATE CHARGE - Idempotent (first request) : 
     curl -i -X PUT http://localhost:4567/v1/charges/ch_12345 \
     -H "Content-Type: application/json" \
