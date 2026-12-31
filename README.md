@@ -1,39 +1,71 @@
 # Idempo
 
-TODO: Delete this and the text below, and describe your gem
+Idempo is a Ruby library for implementing idempotency in our backend systems. This means our systems now have the ability to produce an effect only once, even if the same operation is performed multiple times. This makes our systems more secure during retries and avoids the risk of duplicate data.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/idempo`. To experiment with that code, run `bin/console` for an interactive prompt.
+## Requirement
+
+The minimum version of Ruby that must be installed is 3.0.
+
+Requires dependencies to the following gems :
+
+- rack
+
+- redis (optional and recommended)
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add this line to your application's Gemfile :
 
-Install the gem and add to the application's Gemfile by executing:
-
-```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```ruby
+# Gemfile
+gem 'idempo', git: 'git@github.com:solehudinmq/idempo.git', branch: 'main'
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+Open terminal, and run this :
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+open terminal
+cd your_ruby_application
+bundle install
 ```
 
 ## Usage
 
-TODO: Write usage instructions here
+To use this library, add this to your code :
 
-## Development
+```ruby
+require "idempo"
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+Idempo.configure do |config|
+  config.header_name  = <your-value> # the name of the HTTP header that the middleware reads to retrieve the idempotency key. example : 'X-Idempotency-Key'
+  config.http_methods = <your-value> # list of HTTP methods protected by idempotency (requests outside of this list are passed through). example : %w[POST PATCH].freeze
+	config.ttl          = <your-value> # cache duration for responses (in seconds) for statuses < 500. example : '86_400'
+	config.lock_ttl     = <your-value> # the duration (in seconds) for which a distributed lock is held while a request is being processed, to prevent deadlocks. example : '15'
+	config.key_prefix   = <your-value> # a key prefix/namespace in the storage backend used to separate services or environments. example : 'idempo:billing'
+	config.store        = <your-value> # cache and lock storage backend (subclass of Idempo::Store::Base). example : 
+	# - Internal Memory
+	#		Idempo::Store::Memory.new
+	# - Redis
+	#		redis_url = ENV.fetch("REDIS_URL", "redis://localhost:6379/0")
+	# 	redis_client = Redis.new(url: redis_url, reconnect_attempts: 3)
+	#		Idempo::Store::Redis.new(redis_client)
+end
+```
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+Add this if you are using the Sinatra framework : 
+
+```ruby
+use Idempo::Middleware
+```
+
+## Example Implementation in Your Application
+
+For examples of applications that use this gem, you can see them here : [example](./example)
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/idempo. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/[USERNAME]/idempo/blob/master/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/solehudinmq/idempo. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/solehudinmq/idempo/blob/master/CODE_OF_CONDUCT.md).
 
 ## Code of Conduct
 
-Everyone interacting in the Idempo project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/[USERNAME]/idempo/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in the Idempo project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/solehudinmq/idempo/blob/master/CODE_OF_CONDUCT.md).

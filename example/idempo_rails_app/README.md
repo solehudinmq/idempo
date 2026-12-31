@@ -11,7 +11,7 @@ bundle install
 
 ## Run your Rails application :
 ```bash
-    REDIS_URL="redis://localhost:6379/0" bundle exec rails server -p 3000
+REDIS_URL="redis://localhost:6379/0" bundle exec rails server -p 3000
 ```
 
 ### Test API with curl :
