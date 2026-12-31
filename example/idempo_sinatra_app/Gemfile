@@ -9,8 +9,11 @@ gem "rack", "~> 3.0"
 gem "redis", "~> 5.0"
 gem "sinatra", "~> 4.0"
 
-# Gem lokal idempo
+# install the idempo gem locally
 gem "idempo", path: "../.."
+
+# install the idempo gem from GitHub
+# gem 'idempo', git: 'git@github.com:solehudinmq/idempo.git', branch: 'main'
 
 group :test do
   gem "rack-test", "~> 2.1"

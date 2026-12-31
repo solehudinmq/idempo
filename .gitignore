@@ -9,3 +9,6 @@
 
 # rspec failure tracking
 .rspec_status
+
+/example/idempo_rails_app/log
+/example/idempo_rails_app/tmp
