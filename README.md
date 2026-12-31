@@ -37,8 +37,8 @@ To use this library, add this to your code :
 require "idempo"
 
 Idempo.configure do |config|
-  config.header_name  = <your-value> # the name of the HTTP header that the middleware reads to retrieve the idempotency key. example : 'X-Idempotency-Key'
-  config.http_methods = <your-value> # list of HTTP methods protected by idempotency (requests outside of this list are passed through). example : %w[POST PATCH].freeze
+	config.header_name  = <your-value> # the name of the HTTP header that the middleware reads to retrieve the idempotency key. example : 'X-Idempotency-Key'
+	config.http_methods = <your-value> # list of HTTP methods protected by idempotency (requests outside of this list are passed through). example : %w[POST PATCH].freeze
 	config.ttl          = <your-value> # cache duration for responses (in seconds) for statuses < 500. example : '86_400'
 	config.lock_ttl     = <your-value> # the duration (in seconds) for which a distributed lock is held while a request is being processed, to prevent deadlocks. example : '15'
 	config.key_prefix   = <your-value> # a key prefix/namespace in the storage backend used to separate services or environments. example : 'idempo:billing'
