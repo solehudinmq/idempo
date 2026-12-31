@@ -37,18 +37,24 @@ To use this library, add this to your code :
 require "idempo"
 
 Idempo.configure do |config|
-	config.header_name  = <your-value> # the name of the HTTP header that the middleware reads to retrieve the idempotency key. example : 'X-Idempotency-Key'
-	config.http_methods = <your-value> # list of HTTP methods protected by idempotency (requests outside of this list are passed through). example : %w[POST PATCH].freeze
-	config.ttl          = <your-value> # cache duration for responses (in seconds) for statuses < 500. example : '86_400'
-	config.lock_ttl     = <your-value> # the duration (in seconds) for which a distributed lock is held while a request is being processed, to prevent deadlocks. example : '15'
-	config.key_prefix   = <your-value> # a key prefix/namespace in the storage backend used to separate services or environments. example : 'idempo:billing'
-	config.store        = <your-value> # cache and lock storage backend (subclass of Idempo::Store::Base). example : 
+	# the name of the HTTP header that the middleware reads to retrieve the idempotency key. example : 'X-Idempotency-Key'
+	config.header_name  = <your-value>
+	# list of HTTP methods protected by idempotency (requests outside of this list are passed through). example : %w[POST PATCH].freeze
+	config.http_methods = <your-value>
+	# cache duration for responses (in seconds) for statuses < 500. example : '86_400'
+	config.ttl          = <your-value>
+	# the duration (in seconds) for which a distributed lock is held while a request is being processed, to prevent deadlocks. example : '15'
+	config.lock_ttl     = <your-value>
+	# a key prefix/namespace in the storage backend used to separate services or environments. example : 'idempo:billing'
+	config.key_prefix   = <your-value>
+	# cache and lock storage backend (subclass of Idempo::Store::Base). example : 
 	# - Internal Memory
 	#		Idempo::Store::Memory.new
 	# - Redis
 	#		redis_url = ENV.fetch("REDIS_URL", "redis://localhost:6379/0")
 	# 	redis_client = Redis.new(url: redis_url, reconnect_attempts: 3)
 	#		Idempo::Store::Redis.new(redis_client)
+	config.store        = <your-value>
 end
 ```
 
