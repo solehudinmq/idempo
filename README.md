@@ -2,6 +2,12 @@
 
 Idempo is a Ruby library for implementing idempotency in our backend systems. This means our systems now have the ability to produce an effect only once, even if the same operation is performed multiple times. This makes our systems more secure during retries and avoids the risk of duplicate data.
 
+## High Flow
+
+The following is a high-level implementation of idempotency using the Idempo library :
+
+![Logo Ruby](./high_flow/idempo.jpeg)
+
 ## Requirement
 
 The minimum version of Ruby that must be installed is 3.0.
