@@ -70,14 +70,20 @@ Add this if you are using the Sinatra framework :
 use Idempo::Middleware
 ```
 
+If you want to reset the configuration, simply do this:
+
+```ruby
+Idempo.reset_configuration!
+```
+
 ## Example Implementation in Your Application
 
 For examples of applications that use this gem, you can see them here : [example](./example)
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/solehudinmq/idempo. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/solehudinmq/idempo/blob/master/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/solehudinmq/idempo. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/solehudinmq/idempo/blob/main/CODE_OF_CONDUCT.md).
 
 ## Code of Conduct
 
-Everyone interacting in the Idempo project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/solehudinmq/idempo/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in the Idempo project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/solehudinmq/idempo/blob/main/CODE_OF_CONDUCT.md).
