@@ -41,7 +41,11 @@ To use this library, add this to your code :
 
 ```ruby
 require "idempo"
+```
 
+Do this to perform the configuration setup :
+
+```ruby
 Idempo.configure do |config|
 	# the name of the HTTP header that the middleware reads to retrieve the idempotency key. example : 'X-Idempotency-Key'
 	config.header_name  = <your-value>
@@ -64,13 +68,13 @@ Idempo.configure do |config|
 end
 ```
 
-Add this if you are using the Sinatra framework : 
+Add this to make this library work in your Sinatra application :
 
 ```ruby
 use Idempo::Middleware
 ```
 
-If you want to reset the configuration, simply do this:
+Do this if you want to reset the configuration :
 
 ```ruby
 Idempo.reset_configuration!
